@@ -1,4 +1,4 @@
-# Binomial Lab
+# BinomialCoin
 
 Um laboratório interativo para aprender, visualizar e simular a **Distribuição Binomial** — construído para transmitir facilidade de aprendizagem, não complexidade.
 
