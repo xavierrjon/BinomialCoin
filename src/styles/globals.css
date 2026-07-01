@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 255 255 255; /* white */
+    --color-bg-alt: 244 246 249; /* graylight */
+    --color-fg: 11 30 61; /* navy */
+    --color-fg-muted: 82 96 122;
+    --color-border: 226 232 240;
+  }
+
+  .dark {
+    --color-bg: 7 22 48; /* navy-dark */
+    --color-bg-alt: 20 52 92; /* bluedark */
+    --color-fg: 244 246 249; /* graylight */
+    --color-fg-muted: 176 190 214;
+    --color-border: 27 66 114;
+  }
+
+  * {
+    @apply border-[rgb(var(--color-border))];
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[rgb(var(--color-bg))] text-[rgb(var(--color-fg))] font-body antialiased transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+
+  /* Foco visível para acessibilidade de teclado */
+  :focus-visible {
+    @apply outline-none ring-2 ring-bluemedium ring-offset-2 ring-offset-[rgb(var(--color-bg))];
+  }
+
+  ::selection {
+    @apply bg-bluemedium/20;
+  }
+}
+
+@layer utilities {
+  .bg-dot-pattern {
+    background-image: theme('backgroundImage.dot-grid');
+    background-size: theme('backgroundSize.dot-grid');
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
