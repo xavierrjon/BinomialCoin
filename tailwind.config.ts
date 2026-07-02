@@ -6,7 +6,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Paleta oficial BinomialCoin
+        // Paleta oficial do Binomial Lab
         white: '#FFFFFF',
         graylight: {
           DEFAULT: '#F4F6F9',
@@ -25,6 +25,11 @@ export default {
           DEFAULT: '#2E6FE0', // azul médio — accent / interativo
           hover: '#255ABF',
           light: '#EAF1FD',
+        },
+        gold: {
+          DEFAULT: '#D4A72C',
+          light: '#F0D998',
+          dark: '#9C7A1B',
         },
       },
       fontFamily: {

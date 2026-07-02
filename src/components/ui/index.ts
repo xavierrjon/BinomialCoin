@@ -7,3 +7,5 @@ export * from './Slider';
 export * from './Tooltip';
 export * from './Modal';
 export * from './Loading';
+export * from './Accordion';
+export * from './Skeleton';

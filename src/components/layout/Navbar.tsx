@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_ITEMS, ROUTES } from '@/constants/routes';
 import { APP_NAME } from '@/constants/theme';
 import { cn } from '@/utils/cn';
+import { BrandLogo } from '@/components/illustrations';
 import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar() {
@@ -15,11 +16,9 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8">
         <NavLink
           to={ROUTES.home}
-          className="flex items-center gap-2 font-display text-lg font-semibold text-navy dark:text-white"
+          className="flex items-center gap-2.5 font-display text-lg font-semibold text-navy dark:text-white"
         >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-navy font-display text-sm text-white dark:bg-bluemedium">
-            B
-          </span>
+          <BrandLogo className="size-8" />
           {APP_NAME}
         </NavLink>
 

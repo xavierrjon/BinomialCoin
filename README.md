@@ -1,93 +1,99 @@
-# BinomialCoin
+<div align="center">
 
-Um laboratório interativo para aprender, visualizar e simular a **Distribuição Binomial** — construído para transmitir facilidade de aprendizagem, não complexidade.
+# 📖 Binomial Lab
 
-> ⚠️ Projeto em desenvolvimento por fases. Esta é a **Fase 1 — Estrutura Base**: apenas a fundação do projeto (arquitetura, tema, componentes reutilizáveis e rotas). Nenhuma funcionalidade matemática foi implementada ainda.
+**Aprenda Distribuição Binomial simulando, calculando e visualizando — não decorando fórmulas.**
 
-## Stack
+</div>
 
-- **React 19** + **TypeScript**
-- **Vite** — build tool
-- **Tailwind CSS** — estilização utilitária
-- **React Router** — navegação
-- **Framer Motion** — animações
-- **Lucide React** — ícones
-- **React Hot Toast** — notificações
-- **ESLint** + **Prettier** — qualidade e padronização de código
+---
+
+## O que é
+
+**Binomial Lab** é uma aplicação web educacional para estudar a **Distribuição
+Binomial**: o modelo estatístico que responde à pergunta *"qual a
+probabilidade de obter exatamente k sucessos em n tentativas independentes?"*
+
+Em vez de apresentar só a fórmula, o Binomial Lab deixa você **ver o conceito
+acontecer**: lançar moedas virtuais milhares de vezes, acompanhar cada etapa
+de um cálculo, comparar teoria com prática lado a lado e testar o que
+aprendeu em um quiz — tudo em uma interface limpa, com muito espaço em
+branco e sem distrações.
+
+É indicado para estudantes de estatística e probabilidade, professores que
+querem um recurso visual em sala de aula, e qualquer pessoa curiosa sobre
+como esse conceito aparece em controle de qualidade, testes A/B, genética e
+pesquisas de opinião.
+
+## Funcionalidades
+
+| Página | O que você faz |
+|---|---|
+| 🏠 **Home** | Entende a definição do problema e vê a fórmula em destaque, com um exemplo já resolvido |
+| 🎲 **Simulador** | Ajusta o número de tentativas (n), a probabilidade (p) e a quantidade de simulações, lança moedas virtuais e observa a distribuição de resultados se formar em tempo real |
+| 📚 **Aprenda** | Percorre o conteúdo teórico em um formato de acordeão: Bernoulli, coeficiente binomial, a fórmula completa, esperança/variância, aplicações reais e perguntas frequentes |
+| 🧮 **Calculadora** | Informa n, x e p e recebe a probabilidade P(X=x) com a **resolução passo a passo**, fórmula por fórmula |
+| ⚖️ **Comparação** | Roda uma simulação e sobrepõe o resultado prático à curva teórica, comprovando visualmente a Lei dos Grandes Números |
+| 🧠 **Quiz** | Responde 15 perguntas com feedback imediato, explicação de cada resposta e pontuação — o melhor resultado fica salvo no navegador |
+| ℹ️ **Sobre** | Objetivo do projeto, arquitetura, stack utilizada e política de privacidade |
+
+**Outros diferenciais:**
+- 🌗 Modo claro/escuro, com preferência salva automaticamente
+- 📱 Totalmente responsivo (funciona bem em celular, tablet e desktop)
+- 🔒 Sem coleta de dados — tudo roda no seu navegador
+- ✏️ Fórmulas renderizadas com KaTeX, gráficos animados com Recharts
+- 🧪 Motor matemático (fatorial, combinação, distribuição, esperança,
+  variância) implementado do zero e coberto por testes automatizados
 
 ## Como rodar
+
+Pré-requisitos: [Node.js](https://nodejs.org) 18 ou superior.
 
 ```bash
 npm install
 npm run dev
 ```
 
-A aplicação abrirá em `http://localhost:5173`.
+Acesse **http://localhost:5173** no navegador.
 
-Outros comandos:
+Outros comandos úteis:
 
 ```bash
-npm run build     # build de produção
-npm run preview   # preview do build
-npm run lint       # checagem de lint
-npm run format     # formatação com Prettier
+npm run build     # gera a versão de produção
+npm run preview   # visualiza o build de produção localmente
+npm run test       # roda os testes do motor matemático
+npm run lint       # checagem de qualidade de código
+npm run format     # formata o código automaticamente
 ```
 
-## Estrutura de pastas
+> **Problema comum no Linux:** se `npm run dev` reclamar de
+> `ENOSPC: System limit for number of file watchers reached`, rode:
+> ```bash
+> echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
+> ```
+
+## Stack técnica
+
+React 19 · TypeScript · Vite · Tailwind CSS · React Router · Framer Motion ·
+Recharts · KaTeX · React Hot Toast · Vitest
+
+## Privacidade
+
+O Binomial Lab não envia dados a servidores externos. Sua preferência de
+tema (claro/escuro) e seu melhor resultado no Quiz ficam salvos apenas no
+`localStorage` do seu navegador, e podem ser apagados a qualquer momento
+limpando os dados do site.
+
+## Estrutura do projeto
 
 ```
 src/
-├── components/
-│   ├── layout/     # Navbar, Footer, Layout, PagePlaceholder
-│   └── ui/         # Button, Card, Container, Section, Input, Slider, Tooltip, Modal, Loading
-├── pages/          # Páginas da aplicação (uma por rota)
-├── hooks/          # Hooks customizados (ex.: useTheme)
-├── contexts/       # Contextos React (ex.: ThemeContext)
-├── services/       # Serviços e lógica de domínio (fases futuras)
-├── utils/          # Funções utilitárias (ex.: cn)
-├── types/          # Tipos TypeScript globais
-├── constants/       # Rotas, tema e constantes da aplicação
-├── assets/         # Imagens e ilustrações
-└── styles/         # Estilos globais (globals.css)
+├── components/     # UI reutilizável, ilustrações, gráficos e componentes de matemática
+├── pages/          # As 7 páginas da aplicação
+├── hooks/          # useTheme, useCoinSimulation
+├── contexts/       # ThemeContext (modo claro/escuro)
+├── services/       # Persistência local (quiz)
+├── utils/math/     # Motor matemático + testes unitários
+├── constants/      # Rotas, tema, banco de perguntas do quiz
+└── styles/         # Estilos globais
 ```
-
-## Identidade visual
-
-| Token         | Cor       | Uso                                  |
-|---------------|-----------|---------------------------------------|
-| `white`       | `#FFFFFF` | Fundos claros                        |
-| `graylight`   | `#F4F6F9` | Fundos secundários / seções alternadas |
-| `navy`        | `#0B1E3D` | Cor primária, textos, dark mode bg   |
-| `bluedark`    | `#14345C` | Elementos secundários                |
-| `bluemedium`  | `#2E6FE0` | Accent, botões primários, links      |
-
-Tipografia: **Space Grotesk** (display), **Inter** (corpo de texto), **IBM Plex Mono** (dados/fórmulas).
-
-Dark mode disponível via classe `.dark` na tag `<html>`, alternável pelo botão no canto superior direito da navbar (persistido em `localStorage`).
-
-## Rotas
-
-| Rota            | Página       |
-|------------------|--------------|
-| `/`              | Home         |
-| `/simulador`     | Simulador    |
-| `/aprenda`       | Aprenda      |
-| `/calculadora`   | Calculadora  |
-| `/comparacao`    | Comparação   |
-| `/quiz`          | Quiz         |
-| `/sobre`         | Sobre        |
-
-Todas as páginas estão como placeholders nesta fase, apenas para validar a navegação.
-
-## Roadmap de fases
-
-1. ✅ Estrutura base do projeto
-2. Interface completa (todas as páginas, sem lógica)
-3. Página Home completa
-4. Simulador (lançamentos de moedas)
-5. Matemática (distribuição binomial, do zero)
-6. Gráficos (Recharts)
-7. Aprenda + Calculadora
-8. Quiz
-9. Página Sobre + refinamentos (dark mode, toasts, UX)
-10. Revisão geral e entrega final

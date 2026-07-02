@@ -3,6 +3,7 @@ import { Github } from 'lucide-react';
 import { NAV_ITEMS, ROUTES } from '@/constants/routes';
 import { APP_NAME, APP_DESCRIPTION } from '@/constants/theme';
 import { Container } from '@/components/ui/Container';
+import { BrandLogo } from '@/components/illustrations';
 
 export function Footer() {
   return (
@@ -11,11 +12,9 @@ export function Footer() {
         <div>
           <NavLink
             to={ROUTES.home}
-            className="flex items-center gap-2 font-display text-lg font-semibold text-navy dark:text-white"
+            className="flex items-center gap-2.5 font-display text-lg font-semibold text-navy dark:text-white"
           >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-navy font-display text-sm text-white dark:bg-bluemedium">
-              B
-            </span>
+            <BrandLogo className="size-8" />
             {APP_NAME}
           </NavLink>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-navy/60 dark:text-graylight/60">

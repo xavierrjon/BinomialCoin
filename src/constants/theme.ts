@@ -1,5 +1,5 @@
 /**
- * Design tokens do BinomialCoin.
+ * Design tokens do Binomial Lab.
  * Espelha as classes definidas em tailwind.config.ts — mantido como
  * referência única para uso em lugares que precisam do valor em runtime
  * (ex.: cores passadas para bibliotecas de gráficos).
@@ -10,6 +10,7 @@ export const THEME_COLORS = {
   navy: '#0B1E3D',
   blueDark: '#14345C',
   blueMedium: '#2E6FE0',
+  gold: '#D4A72C',
 } as const;
 
 export const CHART_PALETTE = [
@@ -20,6 +21,6 @@ export const CHART_PALETTE = [
   '#B0C7EE',
 ];
 
-export const APP_NAME = 'BinomialCoin';
+export const APP_NAME = 'Binomial Lab';
 export const APP_DESCRIPTION =
-  'Um laboratório interativo para aprender, visualizar e simular a Distribuição Binomial.';
+  'Um recurso didático interativo para estudar a Distribuição Binomial: definições, demonstrações passo a passo e simulação.';
