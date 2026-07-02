@@ -41,7 +41,7 @@ export function Footer() {
         <div>
           <h4 className="mb-3 text-sm font-semibold text-navy dark:text-white">Projeto</h4>
           <a
-            href="https://github.com"
+            href="https://github.com/xavierrjon/BinomialLab"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 text-sm text-navy/60 transition-colors hover:text-bluemedium dark:text-graylight/60"
